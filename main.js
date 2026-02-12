@@ -17,8 +17,16 @@
     navLinks.forEach((link) => {
       const href = link.getAttribute('href');
       if (!href || href.indexOf('#') === -1) return;
-      
-      const section = document.querySelector(href);
+
+      const hash = href.slice(href.indexOf('#'));
+      if (!hash || hash === '#') return;
+
+      let section = null;
+      try {
+        section = document.querySelector(hash);
+      } catch (error) {
+        section = null;
+      }
       if (!section) return;
       
       const top = section.offsetTop;

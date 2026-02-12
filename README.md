@@ -1,110 +1,76 @@
 # Thème WordPress - Portfolio Lobry Axel
 
-Thème WordPress moderne avec design glassmorphism et néomorphique pour portfolio professionnel.
+Thème WordPress portfolio (design glassmorphism) avec pages prêtes à l’emploi pour :
+- CV
+- Projets personnels
+- Projets professionnels
 
-## 🚀 Installation
+## 🚀 Installation rapide
 
-1. **Télécharger le thème**
-   - Copier le dossier `portfolio-theme` dans `/wp-content/themes/` de votre installation WordPress
+1. Copiez le thème dans `/wp-content/themes/`
+2. Activez **Portfolio Lobry Axel** dans **Apparence > Thèmes**
 
-2. **Activer le thème**
-   - Aller dans **Apparence > Thèmes** dans l'administration WordPress
-   - Activer le thème "Portfolio Lobry Axel"
+✅ À l’activation, le thème crée automatiquement :
+- la page **CV**
+- la page **Projets personnels**
+- la page **Projets professionnels**
+- un **menu principal** avec ces pages en haut du site
 
-3. **Configurer le menu**
-   - Aller dans **Apparence > Menus**
-   - Créer un nouveau menu nommé "Menu Principal"
-   - Ajouter les pages souhaitées (Accueil, À propos, Compétences, Projets, Contact, CV)
-   - Assigner le menu à l'emplacement "Menu Principal"
+## 🧩 Pages et templates inclus
 
-4. **Créer la page CV**
-   - Créer une nouvelle page dans WordPress
-   - Nommer le slug "cv" (important pour le template)
-   - Le template `page-cv.php` sera automatiquement utilisé
+- `page-cv.php` → CV (inspiré du CV fourni)
+- `page-projets-personnels.php` → projets personnels
+- `page-projets-professionnels.php` → projets professionnels
 
-5. **Ajouter l'avatar**
-   - Placer votre image avatar dans `/portfolio-theme/assets/images/avatar.jpg`
-   - Ou modifier l'URL dans **Apparence > Personnaliser** (si disponible)
+Slugs utilisés automatiquement :
+- `/cv`
+- `/projets-personnels`
+- `/projets-professionnels`
 
-## 📁 Structure du thème
+## 🎛️ Personnalisation complète (sans code)
 
-```
-portfolio-theme/
-├── style.css              # Fichier principal CSS avec en-tête du thème
-├── functions.php           # Fonctions WordPress du thème
-├── header.php             # En-tête du site
-├── footer.php             # Pied de page
-├── index.php              # Template par défaut
-├── front-page.php         # Template page d'accueil
-├── page.php               # Template pour les pages
-├── page-cv.php            # Template spécial pour la page CV
-├── single.php             # Template pour les articles individuels
-├── archive.php            # Template pour les archives
-├── 404.php                # Template page d'erreur 404
-├── assets/
-│   ├── js/
-│   │   └── main.js        # JavaScript principal
-│   └── images/
-│       └── avatar.jpg     # Image avatar (à ajouter)
-└── README.md              # Ce fichier
-```
+Dans **Apparence > Personnaliser**, vous pouvez modifier :
+
+### 1) Page CV
+- Nom, statut, bouton retour
+- Résumé "Mon expérience"
+- Informations personnelles
+- Compétences professionnelles
+- Coordonnées
+- Expériences professionnelles
+- Parcours scolaire
+- Intérêts principaux
+
+### 2) Page Projets personnels
+- Titre
+- Introduction
+- Liste des projets (icône, titre, sous-titre, URL, description, tags)
+
+### 3) Page Projets professionnels
+- Titre
+- Introduction
+- Liste des projets (ex. serveur Proxmox, sécurité réseau, services infra)
+
+Vous pouvez aussi ajouter du contenu complémentaire via l’éditeur WordPress sur chaque page.
+
+## ✍️ Format des listes dans le Customizer
+
+Certaines zones utilisent le format `|` (pipe) :
+- `Titre | Valeur`
+- `Icône | Titre | Sous-titre | URL | Description | Tags`
+
+Chaque ligne = un élément.
 
 ## 🎨 Fonctionnalités
 
-- **Design moderne** : Glassmorphism et néomorphisme
-- **Responsive** : Adapté mobile, tablette et desktop
-- **Animations** : Effets parallax, fade-in au scroll
-- **Formulaire de contact** : Envoi par email via AJAX
-- **Gestion des projets** : Affiche les articles de la catégorie "projets"
-- **Page CV dédiée** : Template spécial pour le CV
-- **Menu WordPress** : Intégration native des menus
-
-## 📝 Utilisation
-
-### Ajouter des projets
-
-1. Créer une catégorie "projets" dans **Articles > Catégories**
-2. Créer des articles et les assigner à cette catégorie
-3. Optionnel : Ajouter un champ personnalisé `project_icon` (emoji) pour l'icône
-4. Les projets s'afficheront automatiquement sur la page d'accueil
-
-### Personnaliser le contenu
-
-- **Titre hero** : Modifiable via **Apparence > Personnaliser** (si disponible) ou directement dans `front-page.php`
-- **Compétences** : Modifiables dans `front-page.php` section `#skills`
-- **À propos** : Modifiable dans `front-page.php` section `#about`
-
-### Formulaire de contact
-
-Le formulaire envoie les messages à l'email de l'administrateur WordPress (réglé dans **Réglages > Général**).
-
-## 🔧 Personnalisation avancée
-
-### Modifier les couleurs
-
-Éditer les variables CSS dans `style.css` :
-```css
-:root {
-  --accent: #6b8dff;
-  --accent-2: #a46bff;
-  /* ... */
-}
-```
-
-### Ajouter des fonctionnalités
-
-Modifier `functions.php` pour ajouter :
-- Support de widgets
-- Options de personnalisation
-- Champs personnalisés
-- etc.
+- Design moderne, responsive
+- Menu principal WordPress + fallback automatique
+- Formulaire de contact AJAX
+- Sections d’accueil personnalisables
+- Pages portfolio dédiées et modifiables
 
 ## 📄 Licence
 
 GPL v2 ou ultérieure
-
-## 👤 Auteur
-
-Lobry Axel - Portfolio BTS SIO SISR
 
 
