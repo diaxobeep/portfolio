@@ -38,21 +38,38 @@
  */
 function portfolio_axel_default_menu() {
     $menu_items = array(
-        array('url' => home_url('/'), 'label' => 'Accueil'),
+        array('url' => home_url('/'), 'label' => 'Accueil', 'page_id' => 0),
         array('url' => home_url('/#about'), 'label' => 'À propos'),
         array('url' => home_url('/#skills'), 'label' => 'Compétences'),
         array('url' => home_url('/#projects'), 'label' => 'Projets'),
         array('url' => home_url('/#contact'), 'label' => 'Contact'),
     );
 
-    // Vérifier si une page CV existe
-    $cv_page = get_page_by_path('cv');
-    if ($cv_page) {
-        $menu_items[] = array('url' => get_permalink($cv_page->ID), 'label' => 'CV');
+    $portfolio_pages = array(
+        'cv' => 'CV',
+        'projets-personnels' => 'Projets personnels',
+        'projets-professionnels' => 'Projets professionnels',
+    );
+
+    foreach ($portfolio_pages as $slug => $default_label) {
+        $page = get_page_by_path($slug);
+        if ($page instanceof WP_Post) {
+            $menu_items[] = array(
+                'url'     => get_permalink($page->ID),
+                'label'   => get_the_title($page->ID) ?: $default_label,
+                'page_id' => (int) $page->ID,
+            );
+        }
     }
 
     foreach ($menu_items as $item) {
-        $current_class = (is_front_page() && $item['url'] === home_url('/')) ? 'active' : '';
+        $current_class = '';
+        if (!empty($item['page_id']) && is_page((int) $item['page_id'])) {
+            $current_class = 'active';
+        } elseif (is_front_page() && $item['url'] === home_url('/')) {
+            $current_class = 'active';
+        }
+
         echo '<a href="' . esc_url($item['url']) . '" class="' . esc_attr($current_class) . '">' . esc_html($item['label']) . '</a>';
     }
 }
